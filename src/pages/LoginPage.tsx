@@ -1,20 +1,19 @@
 import React from "react"
-import SEO from "src/components/seo"
 import { useMachine } from "@xstate/react"
+import Seo from "src/components/Seo"
 import fetchMachineFactory from "src/machines/fetch"
-const GATSBY_APP_BACKEND_URL =
-  process.env.GATSBY_APP_BACKEND_URL || "http://localhost:1337"
 
-const Logout = () => {
+const APP_BACKEND_URL =
+  import.meta.env.VITE_APP_BACKEND_URL || "http://localhost:1337"
+
+const LoginPage: React.FC = () => {
   const [fetchState] = useMachine(
-    fetchMachineFactory(
-      `${GATSBY_APP_BACKEND_URL}/users-permissions/providers`,
-      {}
-    )
+    fetchMachineFactory(`${APP_BACKEND_URL}/users-permissions/providers`, {})
   )
+
   return (
     <>
-      <SEO title="Login" />
+      <Seo title="Login" />
       <div className="p-5">
         <h1>Welcome!</h1>
         <p>
@@ -22,13 +21,13 @@ const Logout = () => {
           profile.
         </p>
         <ul>
-          {fetchState.value === "ready" ? (
+          {fetchState.value === "ready" && fetchState.context.response ? (
             Object.keys(fetchState.context.response).map((key, index) => {
-              const provider = fetchState.context.response[key]
-              if (!provider.enabled) return null
+              const provider = fetchState.context.response?.[key]
+              if (!provider?.enabled) return null
               return (
                 <li key={index}>
-                  <a href={`${GATSBY_APP_BACKEND_URL}/connect/${key}`}>{key}</a>
+                  <a href={`${APP_BACKEND_URL}/connect/${key}`}>{key}</a>
                 </li>
               )
             })
@@ -49,10 +48,9 @@ const Logout = () => {
           Also, I am not going to send you any email, no passwords, no password
           recovery. Your email will never be shown publicly.
         </p>
-        {/* Add user handle feature */}
       </div>
     </>
   )
 }
 
-export default Logout
+export default LoginPage

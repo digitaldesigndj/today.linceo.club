@@ -1,22 +1,26 @@
 import { Machine, assign } from "xstate"
 
-const doFetch = (loginURL, options) => {
-  console.log("DO FeTCH")
-  return fetch(loginURL, options)
+export interface FetchContext {
+  url: string
+  options: RequestInit
+  response: Record<string, { enabled?: boolean }> | null
+  error: string | null
+}
+
+const doFetch = (url: string, options: RequestInit) => {
+  return fetch(url, options)
     .then(res => {
-      console.log(res.status, "RESPONSE")
       if (res.status !== 200) {
         throw new Error(
           `Couldn't talk to the Strapi API. Status: ${res.status}`
         )
       }
-      return res
+      return res.json()
     })
-    .then(response => response.json())
 }
 
-const fetchMachineFactory = (url, options) =>
-  Machine(
+const fetchMachineFactory = (url: string, options?: RequestInit) =>
+  Machine<FetchContext>(
     {
       id: "fetchMachine",
       initial: "loading",
@@ -30,21 +34,19 @@ const fetchMachineFactory = (url, options) =>
         loading: {
           invoke: {
             id: "doFetch",
-            src: (context, event) => doFetch(context.url, context.options),
+            src: context => doFetch(context.url, context.options),
             onDone: {
               target: "ready",
               actions: assign({
-                response: (context, event) => event.data,
+                response: (_context, event) => event.data,
               }),
             },
             onError: {
               target: "error",
-              actions: [
-                assign({ error: (context, event) => event.data.message }),
-                (context, event) => {
-                  console.log("BIG FAIL", context, event)
-                },
-              ],
+              actions: assign({
+                error: (_context, event) =>
+                  event.data?.message || "Request failed",
+              }),
             },
           },
         },

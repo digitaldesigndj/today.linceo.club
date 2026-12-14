@@ -1,22 +1,41 @@
 import { Machine, assign } from "xstate"
 
-const fetchStrapiLogin = loginURL => {
+export interface SessionUser {
+  username?: string
+  email?: string
+  [key: string]: unknown
+}
+
+export interface SessionContext {
+  loginURL: string | null
+  user: SessionUser | null
+  token: string | null
+  error: string | null
+}
+
+export type SessionEvent =
+  | { type: "LOGIN"; loginURL: string }
+  | { type: "LOGOUT" }
+
+const fetchStrapiLogin = (loginURL: string | null) => {
+  if (!loginURL) {
+    return Promise.reject(new Error("Missing login URL"))
+  }
   return fetch(loginURL)
     .then(res => {
       if (res.status !== 200) {
         throw new Error(`Couldn't login to Strapi API. Status: ${res.status}`)
       }
-      return res
-    })
-    .then(res => res.json())
-    .catch(err => {
-      console.log(err)
-      // setText("An error occurred, please see the developer console.")
+      return res.json()
     })
 }
 
-const sessionMachineFactory = (loginURL, token, user) =>
-  Machine(
+const sessionMachineFactory = (
+  loginURL: string | null,
+  token: string | null,
+  user: SessionUser | null
+) =>
+  Machine<SessionContext, any, SessionEvent>(
     {
       id: "userSession",
       initial: "static",
@@ -45,27 +64,25 @@ const sessionMachineFactory = (loginURL, token, user) =>
             LOGIN: {
               target: "tryLogin",
               actions: assign({
-                loginURL: (context, event) => event.loginURL,
+                loginURL: (_context, event) => event.loginURL,
               }),
             },
           },
-          // on: { LOGIN: "tryLogin" },
         },
         tryLogin: {
           invoke: {
             id: "fetchStrapiLogin",
-            src: (context, event) => fetchStrapiLogin(context.loginURL),
+            src: context => fetchStrapiLogin(context.loginURL),
             onDone: {
               target: "active",
               actions: [
-                (context, event) => {
-                  console.log("STrapi Login", event)
+                (_context, event) => {
                   localStorage.setItem("user", JSON.stringify(event.data.user))
                   localStorage.setItem("token", event.data.jwt)
                 },
                 assign({
-                  user: (context, event) => event.data.user,
-                  token: (context, event) => event.data.jwt,
+                  user: (_context, event) => event.data.user,
+                  token: (_context, event) => event.data.jwt,
                 }),
               ],
             },
@@ -92,9 +109,8 @@ const sessionMachineFactory = (loginURL, token, user) =>
     },
     {
       guards: {
-        hasToken: (context, event) => context.token !== null,
-        hasLoginURL: (context, event) => context.loginURL !== null,
-        hasUser: (context, event) => context.user !== null,
+        hasToken: context => context.token !== null,
+        hasLoginURL: context => context.loginURL !== null,
       },
     }
   )

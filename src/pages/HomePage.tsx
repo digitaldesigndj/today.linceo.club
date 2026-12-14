@@ -1,19 +1,20 @@
 import React from "react"
 import { Row, Col, Container } from "react-bootstrap"
-import { graphql } from "gatsby"
-import Layout from "src/components/layout"
-import SEO from "src/components/seo"
+import Layout from "src/components/Layout"
+import Seo from "src/components/Seo"
+import { LINCEO_BIRTHDAY } from "src/data/siteData"
 
-const IndexPage = ({ data }) => {
-  const sep = new Date(data.strapiGlobal.LinceoBirthday)
-  const today = new Date()
+const HomePage: React.FC = () => {
+  const sep = new Date(LINCEO_BIRTHDAY).getTime()
+  const today = Date.now()
   const offset = today - sep
   const diffDay = Math.floor(offset / (1000 * 60 * 60 * 24))
   const diffWeek = Math.floor(offset / (1000 * 60 * 60 * 24 * 7))
   const diffYear = Math.floor(offset / (1000 * 60 * 60 * 24 * 365.25))
+
   return (
     <Layout pageInfo={{ pageName: "index" }}>
-      <SEO title="Home" keywords={["Linceo", "Young"]} />
+      <Seo title="Home" keywords={["Linceo", "Young"]} />
       <Container className="">
         <Row>
           <Col>
@@ -23,7 +24,6 @@ const IndexPage = ({ data }) => {
               <li>Linceo is {diffWeek} weeks old!</li>
               <li>Linceo is {diffDay} days old!</li>
             </ul>
-            {/* <pre>{JSON.stringify(data, null,2)}</pre> */}
           </Col>
         </Row>
       </Container>
@@ -31,13 +31,4 @@ const IndexPage = ({ data }) => {
   )
 }
 
-export default IndexPage
-
-export const query = graphql`
-  query {
-    strapiGlobal {
-      # id
-      LinceoBirthday
-    }
-  }
-`
+export default HomePage

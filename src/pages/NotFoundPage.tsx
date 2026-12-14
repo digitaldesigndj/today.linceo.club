@@ -1,11 +1,10 @@
 import React from "react"
+import Layout from "src/components/Layout"
+import Seo from "src/components/Seo"
 
-import Layout from "../components/layout"
-import SEO from "../components/seo"
-
-const NotFoundPage = () => (
+const NotFoundPage: React.FC = () => (
   <Layout>
-    <SEO title="404: Not found" />
+    <Seo title="404: Not found" />
     <h1>NOT FOUND</h1>
     <p>You just hit a route that doesn&#39;t exist... the sadness.</p>
   </Layout>
