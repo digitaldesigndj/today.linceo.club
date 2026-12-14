@@ -2,7 +2,6 @@ import React from "react"
 import ReactDOM from "react-dom/client"
 import { BrowserRouter } from "react-router-dom"
 import "src/styles/style.scss"
-import { XStateProvider } from "src/store"
 import App from "src/App"
 
 if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
@@ -15,10 +14,8 @@ if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <XStateProvider>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </XStateProvider>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </React.StrictMode>
 )

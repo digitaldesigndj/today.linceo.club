@@ -6,7 +6,6 @@
   "type": "module",
   "author": "Taylor Young",
   "dependencies": {
-    "@xstate/react": "^3.2.2",
     "bootstrap": "^4.3.1",
     "livephotoskit": "^1.5.6",
     "luxon": "^1.25.0",
@@ -17,8 +16,7 @@
     "react-icons": "^3.6.1",
     "react-markdown": "^5.0.2",
     "react-router-dom": "^6.28.0",
-    "sass": "^1.32.13",
-    "xstate": "^4.14.1"
+    "sass": "^1.32.13"
   },
   "overrides": {
     "@types/react": "^18.3.12"
@@ -27,20 +25,24 @@
     "@types/node": "^26.6.12",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
-    "@vitejs/plugin-react": "^4.3.4",
+    "@vitejs/plugin-react": "^6.3.1",
     "prettier": "^1.17.0",
     "typescript": "^5.6.3",
-    "vite": "^5.4.11"
+    "vite": "^8.4.2",
+    "wrangler": "^4.173.1"
   },
   "keywords": [
     "vite",
-    "react"
+    "react",
+    "cloudflare-workers"
   ],
   "license": "MIT",
   "scripts": {
     "build": "tsc && vite build",
     "dev": "vite --host 0.0.0.0 --port 3000",
     "preview": "vite preview --host 0.0.0.0 --port 3000",
+    "cf:dev": "npm run build && wrangler dev --ip 0.0.0.0 --port 3000",
+    "deploy": "npm run build && wrangler deploy",
     "format": "prettier --write src/**/*.{ts,tsx}",
     "start": "npm run dev"
   },

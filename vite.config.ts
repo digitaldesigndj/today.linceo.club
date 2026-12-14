@@ -1,4 +1,3 @@
-import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import react from "@vitejs/plugin-react"
@@ -13,7 +12,7 @@ function livephotoskitIframeSafePlugin(): Plugin {
   return {
     name: "livephotoskit-iframe-safe",
     transform(code, id) {
-      if (id.includes("livephotoskit")) {
+      if (id.includes("livephotoskit") && code.includes("window.top") && !code.includes(WINDOW_TOP_SAFE)) {
         return {
           code: code.replace(/window\.top/g, WINDOW_TOP_SAFE),
           map: null,
@@ -35,29 +34,16 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        includePaths: [path.resolve(rootDir, "node_modules/bootstrap/scss")],
+        loadPaths: [path.resolve(rootDir, "node_modules/bootstrap/scss")],
       },
       sass: {
-        includePaths: [path.resolve(rootDir, "node_modules/bootstrap/scss")],
+        loadPaths: [path.resolve(rootDir, "node_modules/bootstrap/scss")],
       },
     },
   },
   optimizeDeps: {
-    esbuildOptions: {
-      plugins: [
-        {
-          name: "livephotoskit-esbuild-iframe-safe",
-          setup(build) {
-            build.onLoad({ filter: /livephotoskit\.js$/ }, async args => {
-              const contents = await fs.promises.readFile(args.path, "utf8")
-              return {
-                contents: contents.replace(/window\.top/g, WINDOW_TOP_SAFE),
-                loader: "js",
-              }
-            })
-          },
-        },
-      ],
+    rolldownOptions: {
+      plugins: [livephotoskitIframeSafePlugin()],
     },
   },
   server: {

@@ -16,7 +16,7 @@ const ContentPage: React.FC = () => {
 
   return (
     <Layout pageInfo={{ pageName: page.slug, slug: page.slug }}>
-      <Seo title={page.title} keywords={["gatsby", "react", "bootstrap"]} />
+      <Seo title={page.title} keywords={["linceo", "react", "bootstrap"]} />
       <h1>{page.title}</h1>
       <ReactMarkdown>{page.markdown}</ReactMarkdown>
     </Layout>
