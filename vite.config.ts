@@ -1,7 +1,10 @@
 import fs from "node:fs"
 import path from "node:path"
+import { fileURLToPath } from "node:url"
 import react from "@vitejs/plugin-react"
 import { defineConfig, type Plugin } from "vite"
+
+const rootDir = fileURLToPath(new URL(".", import.meta.url))
 
 const WINDOW_TOP_SAFE =
   "(function(){try{return window.top.document&&window.top}catch(e){return window}})()"
@@ -25,17 +28,17 @@ export default defineConfig({
   publicDir: "static",
   resolve: {
     alias: {
-      src: path.resolve(__dirname, "src"),
+      src: path.resolve(rootDir, "src"),
     },
     extensions: [".mjs", ".ts", ".tsx", ".mts", ".js", ".jsx", ".json"],
   },
   css: {
     preprocessorOptions: {
       scss: {
-        includePaths: [path.resolve(__dirname, "node_modules/bootstrap/scss")],
+        includePaths: [path.resolve(rootDir, "node_modules/bootstrap/scss")],
       },
       sass: {
-        includePaths: [path.resolve(__dirname, "node_modules/bootstrap/scss")],
+        includePaths: [path.resolve(rootDir, "node_modules/bootstrap/scss")],
       },
     },
   },

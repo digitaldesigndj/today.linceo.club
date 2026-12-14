@@ -11,7 +11,7 @@ export const SITE_METADATA = {
   author: "Taylor Young",
 }
 
-export const LINCEO_BIRTHDAY = "2020-09-01T00:00:00.000Z"
+export const LINCEO_BIRTHDAY = "2019-09-01T00:00:00.000Z"
 
 export const CMS_PAGES: CmsPage[] = [
   {
