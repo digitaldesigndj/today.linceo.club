@@ -18,7 +18,6 @@
     "gatsby-plugin-sass": "^2.0.11",
     "gatsby-plugin-sharp": "^2.7.1",
     "gatsby-source-filesystem": "^2.4.2",
-    "gatsby-source-strapi": "^0.0.12",
     "gatsby-transformer-sharp": "^2.5.21",
     "livephotoskit": "^1.5.6",
     "luxon": "^1.25.0",
@@ -34,6 +33,9 @@
     "react-masonry-component": "^6.2.1",
     "sass": "^1.32.13",
     "xstate": "^4.14.1"
+  },
+  "overrides": {
+    "node-sass": "npm:sass@^1.32.13"
   },
   "devDependencies": {
     "gh-pages": "^2.0.1",
